@@ -1,0 +1,619 @@
+/* Aura Botanics - Elegant Skincare Landing Page */
+
+:root {
+    --cream-ivory: #F5F5F0;
+    --forest-green: #1B5E20;
+    --lavender: #B39DDB;
+    --rose: #F8BBD0;
+    --soft-green: #C8E6C9;
+    --dark-green: #2E7D32;
+    --text-light: #666;
+    --border-light: #E8F5E8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Source Sans Pro', sans-serif;
+    background-color: var(--cream-ivory);
+    color: var(--forest-green);
+    line-height: 1.6;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--forest-green);
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 3rem;
+}
+
+/* Top Bar */
+.top-bar {
+    background-color: var(--soft-green);
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    color: var(--forest-green);
+}
+
+/* Header */
+.header {
+    background-color: var(--cream-ivory);
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(27, 94, 32, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--forest-green);
+    text-decoration: none;
+}
+
+.logo i {
+    margin-right: 0.5rem;
+    color: var(--lavender);
+    font-size: 1.5rem;
+}
+
+.navbar-nav .nav-link {
+    color: var(--forest-green) !important;
+    font-weight: 500;
+    margin: 0 1rem;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--lavender) !important;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.hero-image {
+    background: linear-gradient(135deg, rgba(27, 94, 32, 0.3), rgba(179, 157, 219, 0.2)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23C8E6C9"/><stop offset="100%" stop-color="%23A5D6A7"/></radialGradient></defs><rect width="1200" height="800" fill="url(%23a)"/><circle cx="300" cy="200" r="80" fill="%23B39DDB" opacity="0.3"/><circle cx="800" cy="400" r="120" fill="%23F8BBD0" opacity="0.2"/><circle cx="1000" cy="150" r="60" fill="%23C8E6C9" opacity="0.4"/></svg>');
+    background-size: cover;
+    background-position: center;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(245, 245, 240, 0.85);
+    display: flex;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    color: var(--forest-green);
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    color: var(--text-light);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-primary {
+    background-color: var(--forest-green);
+    border-color: var(--forest-green);
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-green);
+    border-color: var(--dark-green);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(27, 94, 32, 0.3);
+}
+
+/* Quiz Section */
+.quiz-section {
+    padding: 5rem 0;
+    background-color: var(--cream-ivory);
+}
+
+.quiz-container {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 10px 30px rgba(27, 94, 32, 0.1);
+    position: relative;
+}
+
+.quiz-step {
+    display: none;
+}
+
+.quiz-step.active {
+    display: block;
+}
+
+.quiz-step h3 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    color: var(--forest-green);
+    text-align: center;
+}
+
+.quiz-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.quiz-option {
+    background: var(--cream-ivory);
+    border: 2px solid var(--border-light);
+    padding: 1.5rem;
+    border-radius: 15px;
+    font-size: 1rem;
+    color: var(--forest-green);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.quiz-option:hover {
+    border-color: var(--lavender);
+    background-color: var(--soft-green);
+    transform: translateY(-2px);
+}
+
+.quiz-option.selected {
+    border-color: var(--forest-green);
+    background-color: var(--forest-green);
+    color: white;
+}
+
+.quiz-progress {
+    width: 100%;
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 2px;
+    margin-top: 2rem;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--lavender), var(--rose));
+    border-radius: 2px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+#quiz-results {
+    text-align: center;
+    padding: 2rem;
+}
+
+.ritual-recommendation {
+    background: var(--soft-green);
+    padding: 2rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+}
+
+.ritual-recommendation h4 {
+    color: var(--forest-green);
+    margin-bottom: 1rem;
+}
+
+.ritual-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.ritual-product {
+    background: white;
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-light);
+}
+
+/* Ingredients Section */
+.ingredients-section {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, var(--soft-green), var(--cream-ivory));
+}
+
+.ingredient-list {
+    margin-top: 2rem;
+}
+
+.ingredient-item {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(27, 94, 32, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.ingredient-item:hover {
+    transform: translateX(10px);
+    box-shadow: 0 8px 25px rgba(27, 94, 32, 0.15);
+}
+
+.ingredient-item h4 {
+    margin: 0;
+    color: var(--forest-green);
+    font-size: 1.3rem;
+}
+
+.ingredient-item p {
+    margin: 0 0 0 1rem;
+    color: var(--text-light);
+    font-style: italic;
+}
+
+.ingredient-dot {
+    width: 12px;
+    height: 12px;
+    background-color: var(--lavender);
+    border-radius: 50%;
+    margin-left: auto;
+    transition: all 0.3s ease;
+}
+
+.ingredient-item:hover .ingredient-dot {
+    background-color: var(--forest-green);
+    transform: scale(1.5);
+}
+
+.map-container {
+    position: relative;
+    height: 400px;
+    background: linear-gradient(135deg, var(--soft-green), var(--cream-ivory));
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.world-map {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><path d="M100 200 Q200 150 300 200 T500 200 Q600 180 700 200" stroke="%23C8E6C9" stroke-width="3" fill="none"/><circle cx="150" cy="180" r="8" fill="%23B39DDB"/><circle cx="300" cy="160" r="8" fill="%23F8BBD0"/><circle cx="350" cy="170" r="8" fill="%23B39DDB"/><circle cx="600" cy="190" r="8" fill="%23F8BBD0"/><circle cx="200" cy="300" r="8" fill="%23C8E6C9"/></svg>') center/cover;
+}
+
+.map-dot {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: var(--lavender);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.map-dot:hover {
+    transform: scale(1.3);
+    background-color: var(--forest-green);
+}
+
+.map-dot[data-location="morocco"] { top: 45%; left: 20%; }
+.map-dot[data-location="france"] { top: 40%; left: 35%; }
+.map-dot[data-location="bulgaria"] { top: 42%; left: 42%; }
+.map-dot[data-location="japan"] { top: 48%; left: 75%; }
+.map-dot[data-location="australia"] { top: 75%; left: 70%; }
+
+/* Sustainability Section */
+.sustainability-section {
+    padding: 5rem 0;
+    background-color: white;
+}
+
+.sustainability-item {
+    text-align: center;
+    padding: 2rem;
+    background: var(--cream-ivory);
+    border-radius: 20px;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+.sustainability-item:hover {
+    transform: translateY(-5px);
+}
+
+.sustainability-item i {
+    font-size: 3rem;
+    color: var(--lavender);
+    margin-bottom: 1.5rem;
+}
+
+.sustainability-item h4 {
+    color: var(--forest-green);
+    margin-bottom: 1rem;
+}
+
+/* Testimonials Section */
+.testimonials-section {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, var(--cream-ivory), var(--soft-green));
+}
+
+.testimonial-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(27, 94, 32, 0.1);
+    height: 100%;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+}
+
+.stars {
+    color: var(--lavender);
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-card p {
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: var(--text-light);
+    line-height: 1.8;
+}
+
+.testimonial-author strong {
+    color: var(--forest-green);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.testimonial-author span {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* Products Section */
+.products-section {
+    padding: 5rem 0;
+    background-color: var(--cream-ivory);
+}
+
+.product-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(27, 94, 32, 0.1);
+    transition: transform 0.3s ease;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+}
+
+.product-image {
+    height: 250px;
+    background: linear-gradient(135deg, var(--soft-green), var(--lavender));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-placeholder {
+    font-size: 4rem;
+    color: white;
+    opacity: 0.8;
+}
+
+.product-info {
+    padding: 2rem;
+}
+
+.product-info h4 {
+    color: var(--forest-green);
+    margin-bottom: 1rem;
+}
+
+.product-info p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--forest-green);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--forest-green);
+    color: white;
+    padding: 3rem 0 0;
+}
+
+.footer h5 {
+    color: white;
+    margin-bottom: 1.5rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--lavender);
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background-color: var(--lavender);
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    background-color: var(--dark-green);
+    padding: 1rem 0;
+    margin-top: 2rem;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.copyright-link {
+    color: var(--lavender);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: rgba(179, 157, 219, 0.2);
+}
+
+.copyright-link:hover {
+    color: white;
+    background-color: var(--lavender);
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .quiz-container {
+        padding: 2rem 1.5rem;
+    }
+    
+    .quiz-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .ingredient-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .ingredient-item p {
+        margin: 0.5rem 0 0 0;
+    }
+    
+    .map-container {
+        height: 300px;
+        margin-top: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .btn-primary {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+    }
+    
+    .quiz-container {
+        padding: 1.5rem 1rem;
+    }
+    
+    .sustainability-item,
+    .testimonial-card {
+        padding: 1.5rem;
+    }
+}

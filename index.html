@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Botanics - Skincare as Nature Intended</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231B5E20'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">Free shipping on all orders over $100.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <div class="logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>Aura Botanics</span>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#products">Shop</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#ingredients">Ingredients</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#story">Our Story</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#journal">Journal</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-image">
+            <div class="hero-overlay">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8 text-center">
+                            <h1 class="hero-title">Skincare as Nature Intended</h1>
+                            <p class="hero-subtitle">Discover the transformative power of rare botanicals in our carefully crafted, small-batch skincare collection</p>
+                            <button class="btn btn-primary btn-lg" onclick="scrollToQuiz()">Discover Your Routine</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Quiz Section -->
+    <section id="quiz" class="quiz-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="quiz-container">
+                        <h2 class="section-title text-center">Find Your Ritual</h2>
+                        <p class="text-center mb-5">Answer a few questions to discover your perfect skincare routine</p>
+                        
+                        <div id="quiz-content">
+                            <div class="quiz-step active" id="step-1">
+                                <h3>What's your primary skin concern?</h3>
+                                <div class="quiz-options">
+                                    <button class="quiz-option" data-value="dry">Dryness & Dehydration</button>
+                                    <button class="quiz-option" data-value="oily">Excess Oil & Breakouts</button>
+                                    <button class="quiz-option" data-value="sensitive">Sensitivity & Redness</button>
+                                    <button class="quiz-option" data-value="aging">Fine Lines & Aging</button>
+                                </div>
+                            </div>
+                            
+                            <div class="quiz-step" id="step-2">
+                                <h3>What's your skin type?</h3>
+                                <div class="quiz-options">
+                                    <button class="quiz-option" data-value="dry">Dry</button>
+                                    <button class="quiz-option" data-value="combination">Combination</button>
+                                    <button class="quiz-option" data-value="oily">Oily</button>
+                                    <button class="quiz-option" data-value="normal">Normal</button>
+                                </div>
+                            </div>
+                            
+                            <div class="quiz-step" id="step-3">
+                                <h3>What's your ideal skincare routine?</h3>
+                                <div class="quiz-options">
+                                    <button class="quiz-option" data-value="minimal">Minimal (2-3 products)</button>
+                                    <button class="quiz-option" data-value="moderate">Moderate (4-5 products)</button>
+                                    <button class="quiz-option" data-value="comprehensive">Comprehensive (6+ products)</button>
+                                </div>
+                            </div>
+                            
+                            <div class="quiz-step" id="results">
+                                <h3>Your Perfect Ritual</h3>
+                                <div id="quiz-results"></div>
+                                <button class="btn btn-primary" onclick="restartQuiz()">Take Quiz Again</button>
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-progress">
+                            <div class="progress-bar" id="quiz-progress"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ingredient Journey Section -->
+    <section id="ingredients" class="ingredients-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2 class="section-title">Ingredient Journey</h2>
+                    <p class="section-subtitle">Trace the origins of our rare botanicals from their natural habitats to your skincare routine</p>
+                    
+                    <div class="ingredient-list">
+                        <div class="ingredient-item" data-location="morocco">
+                            <h4>Argan Oil</h4>
+                            <p>Morocco</p>
+                            <span class="ingredient-dot"></span>
+                        </div>
+                        <div class="ingredient-item" data-location="france">
+                            <h4>Lavender</h4>
+                            <p>Provence, France</p>
+                            <span class="ingredient-dot"></span>
+                        </div>
+                        <div class="ingredient-item" data-location="bulgaria">
+                            <h4>Rose Damascena</h4>
+                            <p>Bulgaria</p>
+                            <span class="ingredient-dot"></span>
+                        </div>
+                        <div class="ingredient-item" data-location="japan">
+                            <h4>Green Tea</h4>
+                            <p>Kyoto, Japan</p>
+                            <span class="ingredient-dot"></span>
+                        </div>
+                        <div class="ingredient-item" data-location="australia">
+                            <h4>Tea Tree</h4>
+                            <p>Australia</p>
+                            <span class="ingredient-dot"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="map-container">
+                        <div class="world-map">
+                            <div class="map-dot" data-location="morocco"></div>
+                            <div class="map-dot" data-location="france"></div>
+                            <div class="map-dot" data-location="bulgaria"></div>
+                            <div class="map-dot" data-location="japan"></div>
+                            <div class="map-dot" data-location="australia"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Pledge Section -->
+    <section id="sustainability" class="sustainability-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title">Our Sustainability Pledge</h2>
+                    <p class="section-subtitle">Committed to protecting the planet while nurturing your skin</p>
+                    
+                    <div class="row mt-5">
+                        <div class="col-md-4">
+                            <div class="sustainability-item">
+                                <i class="fas fa-seedling"></i>
+                                <h4>Ethical Sourcing</h4>
+                                <p>We partner with local communities to ensure fair trade and sustainable harvesting practices</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="sustainability-item">
+                                <i class="fas fa-recycle"></i>
+                                <h4>Recyclable Packaging</h4>
+                                <p>100% recyclable glass bottles and biodegradable packaging materials</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="sustainability-item">
+                                <i class="fas fa-leaf"></i>
+                                <h4>Carbon Neutral</h4>
+                                <p>Carbon-neutral shipping and production processes to minimize our environmental impact</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="section-title text-center">What Our Community Says</h2>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Aura Botanics has transformed my skincare routine. The ingredients feel pure and my skin has never looked better."</p>
+                        <div class="testimonial-author">
+                            <strong>Sarah Chen</strong>
+                            <span>Beauty Editor, Vogue</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"As an aesthetician, I recommend Aura Botanics to all my clients. The quality and results are exceptional."</p>
+                        <div class="testimonial-author">
+                            <strong>Dr. Maria Rodriguez</strong>
+                            <span>Licensed Aesthetician</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Finally, a skincare line that's both luxurious and sustainable. I love knowing my routine is helping the planet."</p>
+                        <div class="testimonial-author">
+                            <strong>Emma Thompson</strong>
+                            <span>Wellness Blogger</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Collections Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="section-title text-center">Our Collections</h2>
+                    <p class="section-subtitle text-center">Carefully curated skincare essentials for every ritual</p>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <div class="product-placeholder">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4>Hydrating Serums</h4>
+                            <p>Intensive moisture with hyaluronic acid and botanical extracts</p>
+                            <span class="price">$89</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <div class="product-placeholder">
+                                <i class="fas fa-spa"></i>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4>Nourishing Creams</h4>
+                            <p>Rich, luxurious creams for deep hydration and anti-aging</p>
+                            <span class="price">$125</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <div class="product-placeholder">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h4>Botanical Oils</h4>
+                            <p>Pure, cold-pressed oils for radiant, healthy skin</p>
+                            <span class="price">$95</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Ingredient Glossary</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Argan Oil</a></li>
+                        <li><a href="#">Lavender</a></li>
+                        <li><a href="#">Rose Damascena</a></li>
+                        <li><a href="#">Green Tea Extract</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Skincare Blog</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">The Science of Botanicals</a></li>
+                        <li><a href="#">Sustainable Beauty</a></li>
+                        <li><a href="#">Skin Care Tips</a></li>
+                        <li><a href="#">Ingredient Spotlights</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Customer Service</a></li>
+                        <li><a href="#">Wholesale Inquiries</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Follow Us</h5>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <p>&copy; 2025 Aura Botanics. Developed by <a href="https://rivertheme.com/" class="copyright-link" target="_blank" rel="noopener noreferrer">RiverTheme</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
